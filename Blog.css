@@ -1,0 +1,152 @@
+body {
+    background-image: url('https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExNDB5ZHFha28xZXdmdXZnNjUzeWc3YnU3dW9xbjE5eXdmZ2IzMzNpMCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/RHIKETUlUINYvV7CAO/giphy.gif');
+    color: #feda4a;
+    font-family: 'Orbitron', sans-serif;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    perspective: 1200px; /* Enhanced perspective depth */
+}
+
+/* Positioning and styles for the header */
+header.main-header {
+    position: absolute;
+    bottom: -100%; /* Start far below the screen */
+    width: 40%; /* Width of the text */
+    max-width: 800px;
+    left: 50%;
+    transform: translateX(-50%) rotateX(25deg); /* Tilt for depth */
+    animation: crawl 60s linear forwards; /* Unified scrolling */
+    text-align: center;
+}
+
+/* Header title styling */
+header.main-header h1 {
+    font-size: 3em;
+    margin: 0 0 30px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    opacity: 0; /* Start invisible */
+    animation: titleFadeIn 60s linear forwards; /* Match duration with 'crawl' */
+}
+
+/* Styling for content paragraphs */
+header.main-header .content p {
+    margin: 10px 0;
+    line-height: 1.8;
+    font-size: 1.2em;
+    text-align: justify;
+    opacity: 1; /* Start fully visible */
+    transform: rotateX(25deg); /* 3D tilt */
+}
+
+/* Keyframe for the scrolling effect */
+@keyframes crawl {
+    0% {
+        bottom: -100%; /* Start far off-screen */
+        opacity: 0.8; /* Slight visibility */
+    }
+    20% {
+        bottom: 0%; /* Fully visible at the bottom of the screen */
+        opacity: 1;
+    }
+    50% {
+        bottom: 50%; /* Moves towards the center */
+        opacity: 0.8; /* Begin fading */
+    }
+    100% {
+        bottom: 150%; /* Exits screen above */
+        opacity: 0; /* Completely fades out */
+    }
+}
+
+/* Keyframe for title fade-in and upward motion */
+@keyframes titleFadeIn {
+    0% {
+        transform: translateY(50%) rotateX(25deg); /* Start below screen */
+        opacity: 0; /* Invisible */
+    }
+    20% {
+        transform: translateY(0) rotateX(25deg); /* Match the crawl at 20% */
+        opacity: 1; /* Fully visible */
+    }
+    50% {
+        transform: translateY(0) rotateX(25deg); /* Stay in sync */
+        opacity: 0.8; /* Begin fading with 'crawl' */
+    }
+    100% {
+        transform: translateY(0) rotateX(25deg); /* Exit same as 'crawl' */
+        opacity: 0; /* Fully invisible */
+    }
+}
+/* Navbar Styles */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    text-align: center;
+    padding: 10px 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 9999; /* Ensure it's above other content */
+}
+
+/* Show navbar on hover */
+.navbar:hover {
+    opacity: 1;
+}
+
+/* Navbar items */
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: space-around; /* spread items */
+    width: 100%;
+}
+
+
+.navbar ul li a {
+    text-decoration: none;
+    color: #feda4a;
+    font-weight: bold;
+    font-size: 1.2em;
+    transition: color 0.3s ease;
+}
+
+.navbar ul li a:hover {
+    color: #fff;
+}
+/* Make the planet GIF span full screen */
+.planet {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-image: url('https://i.pinimg.com/originals/8f/0a/f8/8f0af82457f624304e14e4791a308ce6.gif');
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    z-index: -1; /* Behind the text crawl */
+    animation: showPlanet 65s linear infinite;
+}
+
+/* Planet appears immediately after crawl ends (at 60s) */
+@keyframes showPlanet {
+    0%, 60% {
+        opacity: 0;
+    }
+    61%, 65% {
+        opacity: 1;
+    }
+    66%, 100% {
+        opacity: 0;
+    }
+}
+
